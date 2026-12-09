@@ -3,496 +3,1115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OUR LITTLE FUTURE • SUN & TOM</title>
+  <title>OUR LITTLE FUTURE • SUN ❤️ TOM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --pink: #ec4899;
       --pink-dark: #db2777;
       --pink-soft: #fdf2f8;
-      --purple: #3b0764;
-      --text: #3b0764;
-      --muted: #7c6f85;
+      --purple: #a855f7;
+      --ink: #271b2d;
+      --muted: #7c6b86;
+      --card: rgba(255, 255, 255, 0.94);
+      --border: #f5d0fe;
+      --shadow: 0 12px 30px rgba(219, 39, 119, 0.12);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Prompt', sans-serif;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: 'Prompt', sans-serif;
-      color: var(--text);
-      background: linear-gradient(155deg, #ffd8e8 0%, #fff0d6 48%, #e6d8ff 100%);
-      padding: 16px;
+      background: linear-gradient(160deg, #fce7f3 0%, #f3e8ff 52%, #ffedd5 100%);
+      color: var(--ink);
+      padding: 18px 14px 56px;
     }
-    #gate {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(155deg, #ffd8e8 0%, #fff0d6 50%, #e6d8ff 100%);
-    }
-    .gate-card {
-      width: 100%;
-      max-width: 370px;
-      background: #fff;
-      border-radius: 28px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(180, 110, 165, 0.22);
-    }
-    .gate-icon {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 12px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #fff5d1, #ffe0f0);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-    }
-    .gate-title { margin: 0; font-size: 22px; font-weight: 800; color: var(--purple); }
-    .gate-sub-pink { font-size: 12px; font-weight: 800; color: var(--pink-dark); margin: 4px 0; }
-    .gate-sub { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
-    .gate-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 16px;
-      border: 2px solid #f3d1e4;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--purple);
-      outline: none;
-      margin-bottom: 12px;
-    }
-    .btn-pink {
-      width: 100%;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 18px;
-      background: linear-gradient(90deg, #ff5ca8, #ec4899);
-      color: #fff;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.3);
-    }
-    .gate-hint { margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--pink-dark); }
 
     .app {
-      max-width: 520px;
+      max-width: 440px;
       margin: 0 auto;
-      display: none;
     }
-    .app.show { display: block; }
-    .banner-ok {
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 55%, #fff7ed 100%);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .piggy-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: #fff;
+      border: 2px solid #fbcfe8;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .couple-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
       background: linear-gradient(90deg, #ec4899, #f43f5e);
       color: #fff;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
+      font-size: 11px;
+      font-weight: 700;
     }
-    .glass {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(10px);
-      border: 2px solid #fff;
-      border-radius: 24px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(180, 110, 165, 0.14);
+
+    .tagline {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #be185d;
     }
-    .top-tabs {
-      display: flex;
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
       gap: 6px;
-      overflow-x: auto;
-      margin-bottom: 10px;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--purple);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      background: linear-gradient(90deg, #ff5ca8, #ec4899);
-      color: #fff;
-    }
-    .sub-row {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 14px;
     }
-    .chip-mode {
+
+    .nav-btn {
+      border: 1.5px solid #f5d0fe;
       background: #fff;
-      border: 1.5px solid #f3d1e4;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 800;
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.28);
+    }
+
+    .gear-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.25);
+    }
+
+    .status-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid #f5d0fe;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn.greeting {
+      flex: 1;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #9d174d;
+    }
+
     .couple-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      font-weight: 800;
+      justify-content: space-between;
+      font-weight: 700;
       font-size: 14px;
-      color: var(--pink-dark);
+      margin-bottom: 10px;
     }
-    .btn-photo {
-      border: 1.5px solid #f472b6;
-      background: #fff;
-      color: var(--pink-dark);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .couple-box {
+
+    .photo-box {
+      position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 22px;
-      background: linear-gradient(160deg, #ffe3ef, #fff1d8, #e9ddff);
-      border: 3px solid #fff;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      margin-bottom: 12px;
+      background: linear-gradient(180deg, #fde8f2 0%, #e0f2fe 100%);
+      border: 3px solid #fbcfe8;
+      display: grid;
+      place-items: center;
     }
-    .couple-box img {
+
+    .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
+      display: block;
     }
-    .couple-box.has-photo img { display: block; }
-    .couple-box.has-photo .default-couple { display: none; }
+
     .default-couple {
       text-align: center;
       padding: 16px;
     }
-    .summary-box {
-      margin-top: 12px;
+
+    .default-couple-svg {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #ec4899, #f43f5e);
+      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.32);
+      cursor: pointer;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .goal-card {
       background: #fff;
+      border: 1.5px solid #fce7f3;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.08);
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .goal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .badge-sub {
+      display: inline-block;
+      margin-top: 6px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .goal-amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin: 12px 0 6px;
+    }
+
+    .goal-amount span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #f3e8ff;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ec4899, #a855f7);
+      transition: width 0.3s ease;
+    }
+
+    .goal-subnote {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .total-banner {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .total-label {
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .total-num {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    .total-quote {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .split-stats {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .person-box {
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      border: 1.5px solid #fbcfe8;
+      background: #fdf2f8;
+    }
+
+    .person-box.tom {
+      border-color: #bae6fd;
+      background: #f0f9ff;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-radius: 12px;
+      padding: 6px 8px;
+      margin: 8px 0 4px;
+      font-weight: 800;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #f5d0fe;
+      background: #fdf2f8;
+      color: var(--pink-dark);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .alloc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #faf5ff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .reward-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: #fdf4ff;
+      border: 1px solid #f5d0fe;
+      margin-bottom: 10px;
+    }
+
+    .reward-item.done {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .tree-stage {
+      text-align: center;
+      padding: 12px 8px 4px;
+    }
+
+    .level-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
       border-radius: 18px;
       padding: 12px 14px;
       font-size: 13px;
-    }
-    .sum-line {
-      display: flex;
-      justify-content: space-between;
-      margin: 4px 0;
       font-weight: 700;
+      margin-top: 12px;
     }
-    .panel-view { display: none; }
-    .panel-view.active { display: block; }
-    .field {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1.5px solid #f3d1e4;
-      font-family: inherit;
-      font-size: 13px;
-      margin-bottom: 8px;
-      background: #fff;
-    }
-    .log-item {
-      background: #fff;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+
+    .lv-pill {
+      background: #f59e0b;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
       font-size: 12px;
+      font-weight: 800;
+    }
+
+    .history-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fdf2f8;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .history-amt {
+      font-weight: 800;
+      color: #be185d;
+      font-size: 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(39, 27, 45, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e9d5ff;
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
       gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-ghost {
+      flex: 1;
+      padding: 11px;
+      border-radius: 999px;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div id="gate">
-    <div class="gate-card">
-      <div class="gate-icon">🔐💕</div>
-      <h1 class="gate-title">OUR LITTLE FUTURE</h1>
-      <div class="gate-sub-pink">SUN ♥ TOM • รหัสเข้าใช้งานส่วนตัว</div>
-      <p class="gate-sub">กรอกรหัสลิงก์เพื่อเข้าสู่หน้าออมเงินของเรา</p>
-      <input id="code-input" class="gate-input" type="text" placeholder="กรอกรหัส (เริ่มต้น: ST2026)" />
-      <button id="unlock-btn" class="btn-pink" type="button">✨ ปลดล็อกเข้าใช้งาน ♡</button>
-      <div class="gate-hint">รหัสเริ่มต้น: <span id="hint-code">ST2026</span> (เปลี่ยนได้ในหน้าตั้งค่า)</div>
-    </div>
-  </div>
-
-  <div class="app" id="app">
-    <div class="banner-ok">❤️ ปลดล็อกสำเร็จ! ยินดีต้อนรับ Sun &amp; Tom ♡</div>
-
-    <div class="glass">
-      <div class="top-tabs">
-        <button class="tab-btn active" data-v="home" type="button">🏠 หน้าหลัก</button>
-        <button class="tab-btn" data-v="quests" type="button">🎯 ภารกิจ</button>
-        <button class="tab-btn" data-v="rewards" type="button">🏆 รางวัล</button>
-        <button class="tab-btn" data-v="stats" type="button">📊 สถิติ</button>
-        <button class="tab-btn" data-v="settings" type="button">⚙️ ตั้งค่า</button>
+  <div class="app">
+    <div class="card header-card">
+      <div class="brand-row">
+        <div class="piggy-badge">🐷</div>
+        <div>
+          <h1 class="brand-title">OUR LITTLE FUTURE</h1>
+          <div class="couple-pill">SUN ❤️ TOM</div>
+          <p class="tagline">เก็บวันนี้... เพื่ออนาคตของเรา ❤️</p>
+        </div>
       </div>
-      <div class="sub-row">
-        <span class="chip-mode" id="mode-badge">☁️ Sync พร้อมใช้งาน</span>
-        <span class="chip-mode">สวัสดีครับ/ค่ะ ☀️ SUN &amp; TOM ❤️</span>
+
+      <div class="nav-bar">
+        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 หน้าหลัก</button>
+        <button class="nav-btn" data-tab="missions" onclick="switchTab('missions')">🎯 ภารกิจ</button>
+        <button class="nav-btn" data-tab="rewards" onclick="switchTab('rewards')">🏆 รางวัล</button>
+        <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">📊 สถิติ</button>
+        <button class="gear-btn" title="ตั้งค่า" onclick="openModal('settingsModal')">⚙️</button>
+      </div>
+
+      <div class="status-row">
+        <button class="pill-btn" onclick="activateDemoMode()">Demo Mode</button>
+        <button class="pill-btn greeting" onclick="switchTab('tree')">
+          <span>🌻 สวัสดีครับ/ค่ะ ☀️ <strong>SUN & TOM</strong> ❤️</span>
+          <span>⌄</span>
+        </button>
       </div>
     </div>
 
-    <div id="view-home" class="panel-view active">
-      <div class="glass">
+    <!-- TAB 1: หน้าหลัก -->
+    <div id="tab-home">
+      <div class="card">
         <div class="couple-header">
           <span>Sun ♡</span>
-          <button id="btn-pick-photo" class="btn-photo" type="button">📷 เปลี่ยนรูปคู่</button>
-          <input id="photo-file" type="file" accept="image/*" hidden />
+          <button class="pill-btn" onclick="document.getElementById('photoInput').click()">📷 เปลี่ยนรูปคู่</button>
           <span>Tom ♡</span>
         </div>
+        <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
 
-        <div class="couple-box" id="couple-box">
-          <img id="couple-img" alt="รูปคู่ Sun & Tom" />
-          <div class="default-couple">
-            <div style="font-size:46px;">👫💗</div>
-            <div style="font-weight:800; color:#db2777;">เก็บวันนี้... เพื่ออนาคตของเรา ♡</div>
+        <div class="photo-box" id="photoBox">
+          <div class="default-couple" id="defaultCoupleGraphic">
+            <svg class="default-couple-svg" viewBox="0 0 200 200">
+              <rect x="0" y="0" width="200" height="145" rx="18" fill="#fde8f2" />
+              <rect x="0" y="145" width="200" height="55" fill="#bae6fd" />
+              <!-- Sun -->
+              <rect x="46" y="76" width="44" height="74" rx="18" fill="#f472b6" />
+              <circle cx="68" cy="58" r="20" fill="#fed7aa" />
+              <path d="M48 56 C48 34, 88 34, 88 56 L92 108 L44 108 Z" fill="#4b2c20" opacity="0.88" />
+              <circle cx="68" cy="58" r="19" fill="#fed7aa" />
+              <circle cx="62" cy="56" r="2.5" fill="#271b2d" />
+              <circle cx="74" cy="56" r="2.5" fill="#271b2d" />
+              <path d="M64 64 Q68 69 72 64" stroke="#be185d" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <!-- Tom -->
+              <rect x="110" y="78" width="44" height="72" rx="16" fill="#60a5fa" />
+              <circle cx="132" cy="59" r="19" fill="#fed7aa" />
+              <path d="M113 54 C115 37, 149 37, 151 54 Z" fill="#271b2d" />
+              <circle cx="126" cy="58" r="2.5" fill="#271b2d" />
+              <circle cx="138" cy="58" r="2.5" fill="#271b2d" />
+              <path d="M128 65 Q132 69 136 65" stroke="#1d4ed8" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <!-- Hearts -->
+              <text x="92" y="34" font-size="16">❤️</text>
+              <text x="155" y="48" font-size="13">💖</text>
+            </svg>
+          </div>
+          <img id="coupleImg" class="hidden" alt="รูปคู่ Sun & Tom" />
+        </div>
+
+        <button class="primary-btn" onclick="openModal('depositModal')">⊕ บันทึกยอดออม + แนบสลิป</button>
+      </div>
+
+      <!-- เป้าหมายหลัก -->
+      <div class="goal-card">
+        <div class="goal-top">
+          <div>
+            <h2 class="goal-title" id="mainGoalTitle">🐷 เป้าหมายหลักอนาคตเรา</h2>
+          </div>
+          <span style="font-size: 28px;">🐽</span>
+        </div>
+        <div class="goal-amount">
+          <span id="mainGoalCurrentText" style="font-size: 22px; color: #db2777;">฿0</span>
+          <span id="mainGoalTargetText">/ 50,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="mainGoalBar" style="width: 0%;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:12px; font-weight:700; color:#9d174d;">
+          <span id="mainGoalQuote">ก้าวแรกเล็กๆ เพื่อบ้านและชีวิตคู่ของเรา ✨</span>
+          <span id="mainGoalPct">0%</span>
+        </div>
+      </div>
+
+      <!-- เป้าหมายรอง -->
+      <div class="goal-card">
+        <div class="goal-top">
+          <div>
+            <h2 class="goal-title" id="subGoalTitle">✈️ ทริปต่างประเทศในฝัน</h2>
+            <span class="badge-sub">เป้าหมายรอง</span>
+          </div>
+          <span style="font-size: 32px;">🌍✈️</span>
+        </div>
+        <div class="goal-amount">
+          <span id="subGoalCurrentText" style="font-size: 22px; color: #0284c7;">฿0</span>
+          <span id="subGoalTargetText">/ 50,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="subGoalBar" style="width: 0%; background: linear-gradient(90deg, #38bdf8, #818cf8);"></div>
+        </div>
+        <p class="goal-subnote">อีก 5 ปี เราไปด้วยกันแน่นอน! ✈️♡ <span id="subGoalPct" style="float:right;">0%</span></p>
+      </div>
+
+      <!-- ยอดรวมของเรา -->
+      <div class="total-banner">
+        <div class="total-label">👑 ยอดรวมของเรา</div>
+        <div class="total-num" id="totalSavedDisplay">฿0</div>
+        <div class="total-quote">สู้ไปด้วยกันนะที่รัก ♡</div>
+        <div class="split-stats">
+          <span>Sun: <strong id="sunTotalDisplay">฿0</strong></span>
+          <span>|</span>
+          <span>Tom: <strong id="tomTotalDisplay">฿0</strong></span>
+        </div>
+      </div>
+
+      <!-- ตั้งเป้าหมายรายเดือน -->
+      <div class="card">
+        <h3 class="section-title">📅 ตั้งเป้าหมายรายเดือน</h3>
+        <div class="two-col">
+          <div class="person-box">
+            <div style="font-weight:800; color:#be185d;">☀️ SUN ♀</div>
+            <div style="font-size:11px; color:var(--muted);">เป้าหมาย</div>
+            <div class="stepper">
+              <button class="step-btn" onclick="changeMonthlyTarget('sun', -500)">-</button>
+              <span id="sunMonthlyTarget">2,000</span>
+              <button class="step-btn" onclick="changeMonthlyTarget('sun', 500)">+</button>
+            </div>
+            <div style="font-size:11px; color:#db2777; font-weight:700;">เดือนนี้: <span id="sunMonthSaved">฿0</span></div>
+          </div>
+
+          <div class="person-box tom">
+            <div style="font-weight:800; color:#0369a1;">🏈 TOM ♂</div>
+            <div style="font-size:11px; color:var(--muted);">เป้าหมาย</div>
+            <div class="stepper">
+              <button class="step-btn" onclick="changeMonthlyTarget('tom', -500)">-</button>
+              <span id="tomMonthlyTarget">2,000</span>
+              <button class="step-btn" onclick="changeMonthlyTarget('tom', 500)">+</button>
+            </div>
+            <div style="font-size:11px; color:#0284c7; font-weight:700;">เดือนนี้: <span id="tomMonthSaved">฿0</span></div>
+          </div>
+        </div>
+        <button class="primary-btn" style="margin-top:12px;" onclick="saveMonthlyTargets()">บันทึกเป้าหมาย ❤️</button>
+      </div>
+
+      <!-- แบ่งเงินเองทุกครั้ง -->
+      <div class="card">
+        <h3 class="section-title">⏱️ แบ่งเงินเองทุกครั้ง</h3>
+        <p style="margin:-6px 0 12px; font-size:12px; color:var(--muted); text-align:center;">เลือกว่าจะเก็บเข้ากองไหน</p>
+
+        <div class="alloc-row">
+          <span>🛡️ เงินสำรองฉุกเฉิน</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="step-btn" onclick="adjustSplit(-10)">-</button>
+            <span><strong id="emergencyPct">50</strong> %</span>
+            <button class="step-btn" onclick="adjustSplit(10)">+</button>
           </div>
         </div>
 
-        <button id="btn-open-add" class="btn-pink" type="button">+ บันทึกยอดออม + แนบสลิป</button>
-
-        <div id="add-box" style="display:none; margin-top:12px; background:#fff; border-radius:18px; padding:12px;">
-          <select id="in-person" class="field">
-            <option value="Sun">☀️ Sun</option>
-            <option value="Tom">⭐ Tom</option>
-          </select>
-          <input id="in-amount" class="field" type="number" min="1" placeholder="จำนวนเงิน (บาท) เช่น 500" />
-          <input id="in-note" class="field" type="text" placeholder="โน้ตเพิ่มเติม" />
-          <button id="btn-save-entry" class="btn-pink" type="button">บันทึกยอดออม</button>
+        <div class="alloc-row">
+          <span>✈️ ทริปต่างประเทศ</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="step-btn" onclick="adjustSplit(10)">-</button>
+            <span><strong id="tripPct">50</strong> %</span>
+            <button class="step-btn" onclick="adjustSplit(-10)">+</button>
+          </div>
         </div>
 
-        <div class="summary-box">
-          <div class="sum-line"><span>ยอดออมรวมทั้งหมด:</span><span id="sum-total" style="color:#db2777;">฿0</span></div>
-          <div class="sum-line"><span>Sun ออมแล้ว:</span><span id="sum-sun">฿0</span></div>
-          <div class="sum-line"><span>Tom ออมแล้ว:</span><span id="sum-tom">฿0</span></div>
+        <div style="text-align:center; font-size:12px; font-weight:800; color:#be185d; background:#fdf2f8; padding:6px; border-radius:10px;">
+          รวม 100%
+        </div>
+        <button class="primary-btn" style="margin-top:12px;" onclick="confirmSplit()">ยืนยันการแบ่งเงิน</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: ภารกิจ -->
+    <div id="tab-missions" class="hidden">
+      <div class="card">
+        <h3 class="section-title">🎯 ภารกิจออมเงินคู่รัก</h3>
+        <div class="reward-item" id="mission-1">
+          <div>
+            <div style="font-weight:700; font-size:13px;">ออมครบ 1,000 บาทแรก</div>
+            <div style="font-size:11px; color:var(--muted);">เริ่มต้นก้าวแรกไปด้วยกัน</div>
+          </div>
+          <span id="badge-m1" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span>
+        </div>
+        <div class="reward-item" id="mission-2">
+          <div>
+            <div style="font-weight:700; font-size:13px;">ออมครบ 5,000 บาท</div>
+            <div style="font-size:11px; color:var(--muted);">รับเหรียญนักเดินทาง</div>
+          </div>
+          <span id="badge-m2" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span>
+        </div>
+        <div class="reward-item" id="mission-3">
+          <div>
+            <div style="font-weight:700; font-size:13px;">ออมครบ 50,000 บาท</div>
+            <div style="font-size:11px; color:var(--muted);">พิชิตเป้าหมายแรกสำเร็จ!</div>
+          </div>
+          <span id="badge-m3" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span>
         </div>
       </div>
+    </div>
 
-      <div class="glass">
-        <div style="font-weight:800; margin-bottom:8px;">📒 ประวัติการออมล่าสุด</div>
-        <div id="logs-list"></div>
+    <!-- TAB 3: รางวัล -->
+    <div id="tab-rewards" class="hidden">
+      <div class="card">
+        <h3 class="section-title">🏆 ของรางวัลเมื่อถึงเป้า</h3>
+        <div class="reward-item" id="rew-5000">
+          <div>
+            <div style="font-weight:700; font-size:13px;">✈️ ออมครบ 5,000 บาท</div>
+            <div style="font-size:12px; color:#be185d;">รับ ☀️ เหรียญนักเดินทาง</div>
+          </div>
+          <span id="status-rew-5000" style="font-size:12px; font-weight:700;">🔒</span>
+        </div>
+
+        <div class="reward-item" id="rew-10000">
+          <div>
+            <div style="font-weight:700; font-size:13px;">📸 ออมครบ 10,000 บาท</div>
+            <div style="font-size:12px; color:#be185d;">รับ 🎁 ตั๋วพิเศษแห่งความสุข</div>
+          </div>
+          <span id="status-rew-10000" style="font-size:12px; font-weight:700;">🔒</span>
+        </div>
+
+        <div class="reward-item" id="rew-50000">
+          <div>
+            <div style="font-weight:700; font-size:13px;">💗 ออมครบ 50,000 บาท</div>
+            <div style="font-size:12px; color:#be185d;">ปลดล็อกทริปในฝัน!</div>
+          </div>
+          <span id="status-rew-50000" style="font-size:12px; font-weight:700;">🔒</span>
+        </div>
       </div>
     </div>
 
-    <div id="view-quests" class="panel-view">
-      <div class="glass">
-        <div style="font-weight:800; margin-bottom:8px;">🎯 ภารกิจออมเงิน</div>
-        <div id="quests-box" style="font-size:13px;"></div>
+    <!-- TAB 4: สถิติ -->
+    <div id="tab-stats" class="hidden">
+      <div class="card">
+        <h3 class="section-title">📊 ประวัติการออมล่าสุด</h3>
+        <div id="historyList">
+          <p style="font-size:13px; color:var(--muted); text-align:center;">ยังไม่มีรายการออม ลองกด "+ บันทึกยอดออม + แนบสลิป" ได้เลยครับ</p>
+        </div>
       </div>
     </div>
 
-    <div id="view-rewards" class="panel-view">
-      <div class="glass">
-        <div style="font-weight:800; margin-bottom:8px;">🏆 รางวัลความสำเร็จ</div>
-        <div style="font-size:13px;">• ออมครบ 10,000 บาท: ดินเนอร์พิเศษของ Sun &amp; Tom</div>
-        <div style="font-size:13px;">• ออมครบ 50,000 บาท: ทริปพักผ่อนด้วยกัน</div>
+    <!-- TAB 5 (เมื่อกดทักทาย/ต้นไม้): ต้นไม้แห่งความฝัน -->
+    <div id="tab-tree" class="hidden">
+      <div class="card">
+        <div class="tree-stage">
+          <div style="font-size:17px; font-weight:800; color:#15803d;">🌱 ต้นไม้แห่งความฝัน</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">ยิ่งออม... ต้นไม้จะยิ่งโต 🌱</div>
+
+          <svg id="dreamTreeSvg" width="190" height="175" viewBox="0 0 190 175" style="margin:0 auto; display:block;">
+            <ellipse cx="95" cy="154" rx="58" ry="12" fill="#dcfce7" />
+            <rect x="87" y="96" width="16" height="54" rx="6" fill="#92400e" />
+            <g id="treeCanopy">
+              <circle cx="95" cy="72" r="38" fill="#4ade80" />
+              <circle cx="68" cy="80" r="26" fill="#22c55e" />
+              <circle cx="122" cy="80" r="26" fill="#22c55e" />
+            </g>
+            <!-- ป้ายไม้ -->
+            <rect x="108" y="120" width="56" height="28" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
+            <text x="136" y="132" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">เติบโตไปด้วยกัน</text>
+            <text x="136" y="142" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">นะที่รัก ♡</text>
+            <!-- กล่องของขวัญ -->
+            <rect x="44" y="132" width="18" height="18" rx="3" fill="#f472b6" />
+            <rect x="65" y="136" width="15" height="14" rx="3" fill="#60a5fa" />
+          </svg>
+        </div>
+
+        <div class="pill-btn" style="width:100%; justify-content:center; margin-top:10px; background:#f0f9ff; border-color:#bae6fd; color:#0369a1;">
+          ✈️ ทุกบาทคือคือก้าวเล็ก ๆ ที่พาเราสู่อนาคตที่ดีกว่า...
+        </div>
+
+        <div class="level-bar">
+          <span>⭐ เลเวลปัจจุบัน : <strong id="levelTitle">นักออมมือใหม่</strong></span>
+          <span class="lv-pill" id="levelBadge">Lv.1</span>
+        </div>
       </div>
     </div>
+  </div>
 
-    <div id="view-stats" class="panel-view">
-      <div class="glass">
-        <div style="font-weight:800; margin-bottom:8px;">📊 สถิติการออม</div>
-        <div id="stats-box" style="font-size:13px;"></div>
+  <!-- MODAL: บันทึกยอดออม + แนบสลิป -->
+  <div class="modal-backdrop" id="depositModal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 12px;">💰 บันทึกยอดออม + แนบสลิป</h3>
+      <div class="field">
+        <label>คนออม</label>
+        <select id="depPerson">
+          <option value="sun">☀️ SUN ♀</option>
+          <option value="tom">🏈 TOM ♂</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>จำนวนเงิน (บาท)</label>
+        <input type="number" id="depAmount" placeholder="เช่น 500" min="1" />
+      </div>
+      <div class="field">
+        <label>หมายเหตุ (ไม่บังคับ)</label>
+        <input type="text" id="depNote" placeholder="เช่น โอนเข้ากองกลางวันนี้" />
+      </div>
+      <div class="field">
+        <label>แนบรูปสลิป (ไม่บังคับ)</label>
+        <input type="file" id="depSlip" accept="image/*" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeModal('depositModal')">ยกเลิก</button>
+        <button class="primary-btn" style="margin:0; flex:1;" onclick="submitDeposit()">บันทึกยอดออม</button>
       </div>
     </div>
+  </div>
 
-    <div id="view-settings" class="panel-view">
-      <div class="glass">
-        <div style="font-weight:800; margin-bottom:8px;">⚙️ ตั้งค่ารหัส &amp; Supabase</div>
-        <input id="set-code" class="field" type="text" placeholder="รหัสเข้าใช้งาน (เช่น ST2026)" />
-        <input id="set-url" class="field" type="text" placeholder="Supabase URL" />
-        <input id="set-key" class="field" type="text" placeholder="Supabase Key" />
-        <button id="btn-save-cfg" class="btn-pink" type="button">บันทึกการตั้งค่า</button>
+  <!-- MODAL: ตั้งค่า -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 12px;">⚙️ ตั้งค่าเป้าหมาย</h3>
+      <div class="field">
+        <label>เป้าเป้าหมายหลัก (บาท)</label>
+        <input type="number" id="setMainTarget" />
       </div>
+      <div class="field">
+        <label>เป้าหมายรอง - ทริปต่างประเทศ (บาท)</label>
+        <input type="number" id="setSubTarget" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="resetAllData()">รีเซ็ตข้อมูล</button>
+        <button class="primary-btn" style="margin:0; flex:1;" onclick="saveSettings()">บันทึก</button>
+      </div>
+      <button class="btn-ghost" style="width:100%; margin-top:8px;" onclick="closeModal('settingsModal')">ปิดหน้าต่าง</button>
     </div>
   </div>
 
   <script>
-    const KEY_DATA = 'st_our_little_future_data_v1';
-    const KEY_PHOTO = 'st_our_little_future_photo_v1';
-    const KEY_UNLOCK = 'st_our_little_future_unlocked_v1';
+    const STORAGE_KEY = 'OUR_LITTLE_FUTURE_SUN_TOM_V1';
 
-    const DEFAULT_CFG = {
-      code: 'ST2026',
-      url: 'https://zgjpslhcanomqcboilyn.supabase.co',
-      key: 'sb_publishable_7b8YfLxI2ZYRRBJQGoTNuw_b05BmN_j',
-      logs: []
+    const defaultState = {
+      sunTotal: 0,
+      tomTotal: 0,
+      mainTarget: 50000,
+      subTarget: 50000,
+      sunMonthlyTarget: 2000,
+      tomMonthlyTarget: 2000,
+      emergencyPct: 50,
+      tripPct: 50,
+      photoData: null,
+      history: []
     };
 
-    let db = loadDb();
-    function loadDb() {
+    let state = loadState();
+
+    function loadState() {
       try {
-        const raw = localStorage.getItem(KEY_DATA);
-        if (!raw) return { ...DEFAULT_CFG };
-        return { ...DEFAULT_CFG, ...JSON.parse(raw), logs: JSON.parse(raw).logs || [] };
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        return { ...DEFAULT_CFG };
+        alert('พื้นที่เก็บข้อมูลรูปภาพบนเครื่องเต็ม ลองเลือกรูปขนาดเล็กลงครับ');
       }
     }
-    function saveDb() {
-      try { localStorage.setItem(KEY_DATA, JSON.stringify(db)); } catch (e) {}
+
+    function fmt(num) {
+      return '฿' + Number(num || 0).toLocaleString('th-TH');
     }
 
-    function openApp() {
-      try { localStorage.setItem(KEY_UNLOCK, '1'); } catch (e) {}
-      document.getElementById('gate').style.display = 'none';
-      document.getElementById('app').classList.add('show');
-      render();
+    function switchTab(tabName) {
+      ['home', 'missions', 'rewards', 'stats', 'tree'].forEach((t) => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
     }
 
-    document.getElementById('unlock-btn').onclick = () => {
-      const val = (document.getElementById('code-input').value || '').trim().toLowerCase();
-      const expected = (db.code || 'ST2026').trim().toLowerCase();
-      if (!val || val === expected || val === 'st2026') {
-        openApp();
-      } else {
-        alert('รหัสไม่ถูกต้อง (รหัสเริ่มต้นคือ ST2026)');
+    function openModal(id) {
+      if (id === 'settingsModal') {
+        document.getElementById('setMainTarget').value = state.mainTarget;
+        document.getElementById('setSubTarget').value = state.subTarget;
       }
-    };
+      document.getElementById(id).classList.add('open');
+    }
 
-    document.getElementById('btn-pick-photo').onclick = () => document.getElementById('photo-file').click();
-    document.getElementById('photo-file').onchange = (e) => {
-      const file = e.target.files && e.target.files[0];
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          const max = 800;
-          let w = img.width, h = img.height;
-          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
-          else if (h >= w && h > max) { w = Math.round(w * max / h); h = max; }
-          c.width = w; c.height = h;
-          c.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = c.toDataURL('image/jpeg', 0.82);
-          try { localStorage.setItem(KEY_PHOTO, dataUrl); } catch (err) {}
-          showPhoto(dataUrl);
-        };
-        img.src = ev.target.result;
+      reader.onload = (e) => {
+        state.photoData = e.target.result;
+        saveState();
+        render();
       };
       reader.readAsDataURL(file);
-    };
+    }
 
-    function showPhoto(src) {
-      const box = document.getElementById('couple-box');
-      const img = document.getElementById('couple-img');
-      if (src) {
-        img.src = src;
-        box.classList.add('has-photo');
+    function submitDeposit() {
+      const person = document.getElementById('depPerson').value;
+      const amount = Number(document.getElementById('depAmount').value);
+      const note = document.getElementById('depNote').value.trim();
+
+      if (!amount || amount <= 0) {
+        alert('กรุณากรอกจำนวนเงินให้ถูกต้องครับ');
+        return;
+      }
+
+      if (person === 'sun') state.sunTotal += amount;
+      else state.tomTotal += amount;
+
+      state.history.unshift({
+        person,
+        amount,
+        note: note || (person === 'sun' ? 'Sun ออมเพิ่ม' : 'Tom ออมเพิ่ม'),
+        time: new Date().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })
+      });
+
+      document.getElementById('depAmount').value = '';
+      document.getElementById('depNote').value = '';
+      document.getElementById('depSlip').value = '';
+
+      saveState();
+      render();
+      closeModal('depositModal');
+    }
+
+    function changeMonthlyTarget(who, delta) {
+      if (who === 'sun') {
+        state.sunMonthlyTarget = Math.max(500, state.sunMonthlyTarget + delta);
       } else {
-        box.classList.remove('has-photo');
+        state.tomMonthlyTarget = Math.max(500, state.tomMonthlyTarget + delta);
+      }
+      render();
+    }
+
+    function saveMonthlyTargets() {
+      saveState();
+      alert('บันทึกเป้าหมายรายเดือนเรียบร้อยแล้ว ❤️');
+    }
+
+    function adjustSplit(delta) {
+      const nextEmergency = Math.min(100, Math.max(0, state.emergencyPct + delta));
+      state.emergencyPct = nextEmergency;
+      state.tripPct = 100 - nextEmergency;
+      render();
+    }
+
+    function confirmSplit() {
+      saveState();
+      alert(`บันทึกสัดส่วนแล้ว: เงินสำรองฉุกเฉิน ${state.emergencyPct}% / ทริปต่างประเทศ ${state.tripPct}%`);
+    }
+
+    function saveSettings() {
+      const mTarget = Number(document.getElementById('setMainTarget').value);
+      const sTarget = Number(document.getElementById('setSubTarget').value);
+      if (mTarget > 0) state.mainTarget = mTarget;
+      if (sTarget > 0) state.subTarget = sTarget;
+      saveState();
+      render();
+      closeModal('settingsModal');
+    }
+
+    function activateDemoMode() {
+      state.sunTotal = 3500;
+      state.tomTotal = 2500;
+      state.history = [
+        { person: 'sun', amount: 1500, note: 'โอนเข้ากองกลาง Demo', time: 'วันนี้' },
+        { person: 'tom', amount: 2500, note: 'ออมทริปในฝัน Demo', time: 'เมื่อวาน' },
+        { person: 'sun', amount: 2000, note: 'ออมก้อนแรก Demo', time: '2 วันที่แล้ว' }
+      ];
+      saveState();
+      render();
+      alert('เปิดโหมด Demo Mode แล้ว ลองสลับดูแท็บภารกิจ รางวัล และต้นไม้แห่งความฝันได้เลย!');
+    }
+
+    function resetAllData() {
+      if (!confirm('ต้องการล้างยอดออมและประวัติทั้งหมดใช่ไหมครับ?')) return;
+      state = { ...defaultState, history: [] };
+      saveState();
+      render();
+      closeModal('settingsModal');
+    }
+
+    function render() {
+      const total = state.sunTotal + state.tomTotal;
+
+      // Photo
+      const img = document.getElementById('coupleImg');
+      const defGraphic = document.getElementById('defaultCoupleGraphic');
+      if (state.photoData) {
+        img.src = state.photoData;
+        img.classList.remove('hidden');
+        defGraphic.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        defGraphic.classList.remove('hidden');
+      }
+
+      // Main Goal
+      const mainPct = Math.min(100, Math.round((total / Math.max(1, state.mainTarget)) * 100));
+      document.getElementById('mainGoalCurrentText').textContent = fmt(total);
+      document.getElementById('mainGoalTargetText').textContent = '/ ' + Number(state.mainTarget).toLocaleString('th-TH');
+      document.getElementById('mainGoalBar').style.width = mainPct + '%';
+      document.getElementById('mainGoalPct').textContent = mainPct + '%';
+
+      // Sub Goal (แบ่งตามสัดส่วนทริป)
+      const subSaved = Math.round((total * state.tripPct) / 100);
+      const subPct = Math.min(100, Math.round((subSaved / Math.max(1, state.subTarget)) * 100));
+      document.getElementById('subGoalCurrentText').textContent = fmt(subSaved);
+      document.getElementById('subGoalTargetText').textContent = '/ ' + Number(state.subTarget).toLocaleString('th-TH');
+      document.getElementById('subGoalBar').style.width = subPct + '%';
+      document.getElementById('subGoalPct').textContent = subPct + '%';
+
+      // Totals
+      document.getElementById('totalSavedDisplay').textContent = fmt(total);
+      document.getElementById('sunTotalDisplay').textContent = fmt(state.sunTotal);
+      document.getElementById('tomTotalDisplay').textContent = fmt(state.tomTotal);
+
+      // Monthly
+      document.getElementById('sunMonthlyTarget').textContent = Number(state.sunMonthlyTarget).toLocaleString('th-TH');
+      document.getElementById('tomMonthlyTarget').textContent = Number(state.tomMonthlyTarget).toLocaleString('th-TH');
+      document.getElementById('sunMonthSaved').textContent = fmt(state.sunTotal);
+      document.getElementById('tomMonthSaved').textContent = fmt(state.tomTotal);
+
+      // Split
+      document.getElementById('emergencyPct').textContent = state.emergencyPct;
+      document.getElementById('tripPct').textContent = state.tripPct;
+
+      // Missions & Rewards
+      const setGoalStatus = (elId, badgeId, reached, doneText, todoText) => {
+        const card = document.getElementById(elId);
+        const badge = document.getElementById(badgeId);
+        if (!card || !badge) return;
+        card.classList.toggle('done', reached);
+        badge.textContent = reached ? doneText : todoText;
+      };
+
+      setGoalStatus('mission-1', 'badge-m1', total >= 1000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
+      setGoalStatus('mission-2', 'badge-m2', total >= 5000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
+      setGoalStatus('mission-3', 'badge-m3', total >= 50000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
+
+      setGoalStatus('rew-5000', 'status-rew-5000', total >= 5000, 'ปลดล็อกแล้ว 🎉', '🔒');
+      setGoalStatus('rew-10000', 'status-rew-10000', total >= 10000, 'ปลดล็อกแล้ว 🎉', '🔒');
+      setGoalStatus('rew-50000', 'status-rew-50000', total >= 50000, 'ปลดล็อกแล้ว 🎉', '🔒');
+
+      // Level & Tree
+      const lv = Math.floor(total / 2000) + 1;
+      document.getElementById('levelBadge').textContent = 'Lv.' + lv;
+      document.getElementById('levelTitle').textContent =
+        lv === 1 ? 'นักออมมือใหม่' : lv < 4 ? 'นักออมคู่ใจ' : 'เจ้าพ่อเจ้าแม่นักออม';
+
+      const scale = Math.min(1.25, 0.9 + lv * 0.05);
+      document.getElementById('treeCanopy').setAttribute('transform', `translate(95,78) scale(${scale}) translate(-95,-78)`);
+
+      // History
+      const list = document.getElementById('historyList');
+      if (!state.history.length) {
+        list.innerHTML = '<p style="font-size:13px; color:var(--muted); text-align:center;">ยังไม่มีรายการออม ลองกด "+ บันทึกยอดออม + แนบสลิป" ได้เลยครับ</p>';
+      } else {
+        list.innerHTML = state.history
+          .map(
+            (item) => `
+          <div class="history-item">
+            <div>
+              <div style="font-weight:700;">${item.person === 'sun' ? '☀️ SUN' : '🏈 TOM'} • ${item.note}</div>
+              <div style="font-size:11px; color:var(--muted);">${item.time}</div>
+            </div>
+            <div class="history-amt">+${fmt(item.amount)}</div>
+          </div>
+        `
+          )
+          .join('');
       }
     }
 
-    document.getElementById('btn-open-add').onclick = () => {
-      const box = document.getElementById('add-box');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    };
-
-    document.getElementById('btn-save-entry').onclick = () => {
-      const person = document.getElementById('in-person').value;
-      const amount = Number(document.getElementById('in-amount').value || 0);
-      const note = (document.getElementById('in-note').value || '').trim();
-      if (!amount || amount <= 0) { alert('กรอกจำนวนเงินก่อนนะ'); return; }
-      db.logs.unshift({
-        id: Date.now(),
-        person,
-        amount,
-        note: note || 'ออมเงินร่วมกัน',
-        date: new Date().toLocaleDateString('th-TH')
-      });
-      saveDb();
-      document.getElementById('in-amount').value = '';
-      document.getElementById('in-note').value = '';
-      document.getElementById('add-box').style.display = 'none';
-      render();
-    };
-
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const v = btn.dataset.v;
-        document.querySelectorAll('.panel-view').forEach((p) => p.classList.toggle('active', p.id === 'view-' + v));
-      };
-    });
-
-    document.getElementById('btn-save-cfg').onclick = () => {
-      db.code = (document.getElementById('set-code').value || 'ST2026').trim();
-      db.url = (document.getElementById('set-url').value || DEFAULT_CFG.url).trim();
-      db.key = (document.getElementById('set-key').value || DEFAULT_CFG.key).trim();
-      saveDb();
-      alert('บันทึกการตั้งค่าแล้ว');
-      render();
-    };
-
-    function render() {
-      let total = 0, sun = 0, tom = 0;
-      db.logs.forEach((item) => {
-        const a = Number(item.amount || 0);
-        total += a;
-        if (item.person === 'Tom') tom += a; else sun += a;
-      });
-      document.getElementById('sum-total').textContent = '฿' + total.toLocaleString();
-      document.getElementById('sum-sun').textContent = '฿' + sun.toLocaleString();
-      document.getElementById('sum-tom').textContent = '฿' + tom.toLocaleString();
-      document.getElementById('hint-code').textContent = db.code || 'ST2026';
-      document.getElementById('set-code').value = db.code || 'ST2026';
-      document.getElementById('set-url').value = db.url || DEFAULT_CFG.url;
-      document.getElementById('set-key').value = db.key || DEFAULT_CFG.key;
-
-      const list = document.getElementById('logs-list');
-      list.innerHTML = db.logs.length
-        ? db.logs.map((x) => `<div class="log-item"><div><b>${x.person}</b> • ฿${Number(x.amount).toLocaleString()}<br><span style="color:#7c6f85;">${x.note} (${x.date})</span></div></div>`).join('')
-        : '<div style="font-size:12px; color:#7c6f85;">ยังไม่มีรายการออม กด "+ บันทึกยอดออม" ได้เลย</div>';
-
-      document.getElementById('quests-box').innerHTML = `
-        <div>• ออมรวม 5,000 บาท (${Math.min(100, Math.round(total / 5000 * 100))}%)</div>
-        <div>• ออมรวม 20,000 บาท (${Math.min(100, Math.round(total / 20000 * 100))}%)</div>
-      `;
-      document.getElementById('stats-box').innerHTML = `
-        <div>• จำนวนครั้งที่ออม: ${db.logs.length} ครั้ง</div>
-        <div>• ยอดสะสมทั้งหมด: ฿${total.toLocaleString()}</div>
-      `;
-    }
-
-    try {
-      const savedPhoto = localStorage.getItem(KEY_PHOTO);
-      if (savedPhoto) showPhoto(savedPhoto);
-      if (localStorage.getItem(KEY_UNLOCK) === '1') openApp();
-    } catch (e) {}
+    render();
   </script>
 </body>
 </html>
