@@ -4,137 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OUR LITTLE FUTURE • SUN ❤️ TOM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --pink: #ec4899; --pink-dark: #db2777; --pink-soft: #fdf2f8;
-      --purple: #a855f7; --ink: #271b2d; --muted: #7c6b86;
-      --card: rgba(255, 255, 255, 0.94); --border: #f5d0fe;
-      --shadow: 0 12px 30px rgba(219, 39, 119, 0.12);
-    }
     * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
-    body {
-      margin: 0; min-height: 100vh;
-      background: linear-gradient(160deg, #fce7f3 0%, #f3e8ff 52%, #ffedd5 100%);
-      color: var(--ink); padding: 18px 14px 56px;
-    }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(160deg, #fce7f3 0%, #f3e8ff 52%, #ffedd5 100%); color: #271b2d; padding: 18px 14px 56px; }
     .app { max-width: 440px; margin: 0 auto; }
-    .card {
-      background: var(--card); border: 1.5px solid var(--border);
-      border-radius: 26px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
-    }
+    .card { background: rgba(255,255,255,0.95); border: 1.5px solid #f5d0fe; border-radius: 26px; padding: 18px; box-shadow: 0 12px 30px rgba(219,39,119,0.12); margin-bottom: 14px; }
     .header-card { background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 55%, #fff7ed 100%); }
     .brand-row { display: flex; align-items: center; gap: 12px; }
-    .piggy-badge {
-      width: 58px; height: 58px; border-radius: 20px; background: #fff;
-      border: 2px solid #fbcfe8; display: grid; place-items: center; font-size: 30px;
-      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.15); flex-shrink: 0;
-    }
-    .brand-title {
-      margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #9333ea, #ec4899);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .couple-pill {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
-      padding: 3px 10px; border-radius: 999px;
-      background: linear-gradient(90deg, #ec4899, #f43f5e);
-      color: #fff; font-size: 11px; font-weight: 700;
-    }
+    .piggy-badge { width: 58px; height: 58px; border-radius: 20px; background: #fff; border: 2px solid #fbcfe8; display: grid; place-items: center; font-size: 30px; flex-shrink: 0; }
+    .brand-title { margin: 0; font-size: 20px; font-weight: 800; background: linear-gradient(90deg, #9333ea, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .couple-pill { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff; font-size: 11px; font-weight: 700; }
     .tagline { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #be185d; }
-    .nav-bar { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 6px; align-items: center; margin-top: 14px; }
-    .nav-btn {
-      border: 1.5px solid #f5d0fe; background: #fff; color: var(--muted);
-      border-radius: 14px; padding: 8px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #ec4899, #db2777); color: #fff;
-      border-color: transparent; box-shadow: 0 6px 14px rgba(236, 72, 153, 0.28);
-    }
-    .gear-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: none;
-      background: linear-gradient(135deg, #f472b6, #db2777); color: #fff;
-      font-size: 17px; cursor: pointer; display: grid; place-items: center;
-    }
+    .nav-bar { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 6px; margin-top: 14px; }
+    .nav-btn { border: 1.5px solid #f5d0fe; background: #fff; color: #7c6b86; border-radius: 14px; padding: 8px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .nav-btn.active { background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; border-color: transparent; }
+    .gear-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; font-size: 17px; cursor: pointer; }
     .status-row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
-    .pill-btn {
-      border: 1.5px solid #f5d0fe; background: #fff; color: var(--ink);
-      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
+    .pill-btn { border: 1.5px solid #f5d0fe; background: #fff; color: #271b2d; border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .pill-btn.greeting { flex: 1; justify-content: space-between; font-weight: 700; color: #9d174d; }
-    .sync-pill {
-      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-      background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; white-space: nowrap;
-    }
+    .sync-pill { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; white-space: nowrap; }
     .couple-header { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
-    .photo-box {
-      position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 22px;
-      overflow: hidden; background: linear-gradient(180deg, #fde8f2 0%, #e0f2fe 100%);
-      border: 3px solid #fbcfe8; display: grid; place-items: center;
-    }
+    .photo-box { width: 100%; aspect-ratio: 1 / 1; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #fde8f2 0%, #e0f2fe 100%); border: 3px solid #fbcfe8; display: grid; place-items: center; }
     .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .default-couple { text-align: center; padding: 16px; }
-    .default-couple-svg { width: 170px; height: 170px; margin: 0 auto; display: block; }
-    .primary-btn {
-      width: 100%; margin-top: 14px; border: none; border-radius: 999px;
-      padding: 13px 18px; font-size: 14px; font-weight: 700; color: #fff;
-      background: linear-gradient(90deg, #ec4899, #f43f5e);
-      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.32); cursor: pointer;
-    }
-    .goal-card {
-      background: #fff; border: 1.5px solid #fce7f3; border-radius: 22px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(236, 72, 153, 0.08);
-    }
+    .primary-btn { width: 100%; margin-top: 14px; border: none; border-radius: 999px; padding: 13px 18px; font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #ec4899, #f43f5e); cursor: pointer; }
+    .goal-card { background: #fff; border: 1.5px solid #fce7f3; border-radius: 22px; padding: 16px; margin-bottom: 14px; }
     .goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .goal-title { font-size: 16px; font-weight: 800; margin: 0; }
-    .badge-sub {
-      display: inline-block; margin-top: 6px; background: #fef3c7; color: #b45309;
-      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-    }
-    .goal-amount { font-size: 20px; font-weight: 800; color: var(--pink-dark); margin: 12px 0 6px; }
-    .goal-amount span { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .badge-sub { display: inline-block; margin-top: 6px; background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .goal-amount { font-size: 20px; font-weight: 800; color: #db2777; margin: 12px 0 6px; }
+    .goal-amount span { font-size: 13px; color: #7c6b86; font-weight: 600; }
     .progress-track { height: 10px; border-radius: 999px; background: #f3e8ff; overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ec4899, #a855f7); transition: width 0.3s ease; }
-    .goal-subnote { margin: 8px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
-    .total-banner {
-      background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff;
-      border-radius: 24px; padding: 20px; text-align: center;
-      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.28); margin-bottom: 14px;
-    }
-    .total-label { font-size: 14px; font-weight: 700; opacity: 0.95; }
+    .goal-subnote { margin: 8px 0 0; font-size: 12px; color: #7c6b86; font-weight: 600; }
+    .total-banner { background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; border-radius: 24px; padding: 20px; text-align: center; margin-bottom: 14px; }
     .total-num { font-size: 32px; font-weight: 800; margin: 6px 0; }
-    .total-quote { display: inline-block; background: rgba(255, 255, 255, 0.22); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
     .split-stats { display: flex; justify-content: center; gap: 18px; margin-top: 10px; font-size: 13px; font-weight: 700; }
-    .section-title { font-size: 15px; font-weight: 800; margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+    .section-title { font-size: 15px; font-weight: 800; margin: 0 0 12px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .person-box { border-radius: 18px; padding: 12px; text-align: center; border: 1.5px solid #fbcfe8; background: #fdf2f8; }
     .person-box.tom { border-color: #bae6fd; background: #f0f9ff; }
     .stepper { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 12px; padding: 6px 8px; margin: 8px 0 4px; font-weight: 800; }
-    .step-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #f5d0fe; background: #fdf2f8; color: var(--pink-dark); font-weight: 800; cursor: pointer; }
+    .step-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #f5d0fe; background: #fdf2f8; color: #db2777; font-weight: 800; cursor: pointer; }
     .alloc-row { display: flex; align-items: center; justify-content: space-between; background: #faf5ff; border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
     .reward-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 18px; background: #fdf4ff; border: 1px solid #f5d0fe; margin-bottom: 10px; }
     .reward-item.done { background: #ecfdf5; border-color: #a7f3d0; }
-    .tree-stage { text-align: center; padding: 12px 8px 4px; }
     .level-bar { display: flex; align-items: center; justify-content: space-between; background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 18px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; }
     .lv-pill { background: #f59e0b; color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fdf2f8; margin-bottom: 8px; font-size: 12px; }
     .history-amt { font-weight: 800; color: #be185d; font-size: 14px; white-space: nowrap; }
     .slip-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; border: 1.5px solid #fbcfe8; cursor: pointer; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(39, 27, 45, 0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(39,27,45,0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 400px; background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22); max-height: 88vh; overflow-y: auto; }
+    .modal-card { width: 100%; max-width: 400px; background: #fff; border-radius: 24px; padding: 20px; max-height: 88vh; overflow-y: auto; }
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #7c6b86; }
     .field input, .field select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e9d5ff; font-size: 14px; }
     .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
     .btn-ghost { flex: 1; padding: 11px; border-radius: 999px; border: 1.5px solid #e5e7eb; background: #fff; font-weight: 700; cursor: pointer; }
     .hidden { display: none; }
   </style>
 </head>
+
 <body>
   <div class="app">
     <div class="card header-card">
@@ -158,7 +90,7 @@
           <span>🌻 สวัสดีครับ/ค่ะ ☀️ <strong>SUN & TOM</strong> ❤️</span>
           <span>⌄</span>
         </button>
-        <span class="sync-pill" id="syncBadge">☁️ พร้อมซิงก์</span>
+        <span class="sync-pill" id="syncBadge">💾 จำในเครื่อง</span>
       </div>
     </div>
 
@@ -171,27 +103,21 @@
         </div>
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
         <div class="photo-box" id="photoBox">
-          <div class="default-couple" id="defaultCoupleGraphic">
-            <svg class="default-couple-svg" viewBox="0 0 200 200">
-              <rect x="0" y="0" width="200" height="145" rx="18" fill="#fde8f2" />
-              <rect x="0" y="145" width="200" height="55" fill="#bae6fd" />
-              <rect x="46" y="76" width="44" height="74" rx="18" fill="#f472b6" />
-              <circle cx="68" cy="58" r="20" fill="#fed7aa" />
-              <path d="M48 56 C48 34, 88 34, 88 56 L92 108 L44 108 Z" fill="#4b2c20" opacity="0.88" />
-              <circle cx="68" cy="58" r="19" fill="#fed7aa" />
-              <circle cx="62" cy="56" r="2.5" fill="#271b2d" />
-              <circle cx="74" cy="56" r="2.5" fill="#271b2d" />
-              <path d="M64 64 Q68 69 72 64" stroke="#be185d" stroke-width="2.2" fill="none" stroke-linecap="round" />
-              <rect x="110" y="78" width="44" height="72" rx="16" fill="#60a5fa" />
-              <circle cx="132" cy="59" r="19" fill="#fed7aa" />
-              <path d="M113 54 C115 37, 149 37, 151 54 Z" fill="#271b2d" />
-              <circle cx="126" cy="58" r="2.5" fill="#271b2d" />
-              <circle cx="138" cy="58" r="2.5" fill="#271b2d" />
-              <path d="M128 65 Q132 69 136 65" stroke="#1d4ed8" stroke-width="2.2" fill="none" stroke-linecap="round" />
-              <text x="92" y="34" font-size="16">❤️</text>
-              <text x="155" y="48" font-size="13">💖</text>
-            </svg>
-          </div>
+          <svg id="defaultCoupleGraphic" width="170" height="170" viewBox="0 0 200 200">
+            <rect x="0" y="0" width="200" height="145" rx="18" fill="#fde8f2" />
+            <rect x="0" y="145" width="200" height="55" fill="#bae6fd" />
+            <rect x="46" y="76" width="44" height="74" rx="18" fill="#f472b6" />
+            <circle cx="68" cy="58" r="20" fill="#fed7aa" />
+            <circle cx="62" cy="56" r="2.5" fill="#271b2d" />
+            <circle cx="74" cy="56" r="2.5" fill="#271b2d" />
+            <path d="M64 64 Q68 69 72 64" stroke="#be185d" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <rect x="110" y="78" width="44" height="72" rx="16" fill="#60a5fa" />
+            <circle cx="132" cy="59" r="19" fill="#fed7aa" />
+            <circle cx="126" cy="58" r="2.5" fill="#271b2d" />
+            <circle cx="138" cy="58" r="2.5" fill="#271b2d" />
+            <path d="M128 65 Q132 69 136 65" stroke="#1d4ed8" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <text x="92" y="34" font-size="16">❤️</text>
+          </svg>
           <img id="coupleImg" class="hidden" alt="รูปคู่ Sun & Tom" />
         </div>
         <button class="primary-btn" onclick="openModal('depositModal')">⊕ บันทึกยอดออม + แนบสลิป</button>
@@ -199,16 +125,16 @@
 
       <div class="goal-card">
         <div class="goal-top">
-          <div><h2 class="goal-title" id="mainGoalTitle">🐷 เป้าหมายหลักอนาคตเรา</h2></div>
-          <span style="font-size: 28px;">🐽</span>
+          <div><h2 class="goal-title">🐷 เป้าหมายหลักอนาคตเรา</h2></div>
+          <span style="font-size:28px;">🐽</span>
         </div>
         <div class="goal-amount">
-          <span id="mainGoalCurrentText" style="font-size: 22px; color: #db2777;">฿0</span>
+          <span id="mainGoalCurrentText" style="font-size:22px; color:#db2777;">฿0</span>
           <span id="mainGoalTargetText">/ 50,000</span>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="mainGoalBar" style="width: 0%;"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="mainGoalBar" style="width:0%;"></div></div>
         <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:12px; font-weight:700; color:#9d174d;">
-          <span id="mainGoalQuote">ก้าวแรกเล็กๆ เพื่อบ้านและชีวิตคู่ของเรา ✨</span>
+          <span>ก้าวแรกเล็กๆ เพื่อบ้านและชีวิตคู่ของเรา ✨</span>
           <span id="mainGoalPct">0%</span>
         </div>
       </div>
@@ -216,23 +142,23 @@
       <div class="goal-card">
         <div class="goal-top">
           <div>
-            <h2 class="goal-title" id="subGoalTitle">✈️ ทริปต่างประเทศในฝัน</h2>
+            <h2 class="goal-title">✈️ ทริปต่างประเทศในฝัน</h2>
             <span class="badge-sub">เป้าหมายรอง</span>
           </div>
-          <span style="font-size: 32px;">🌍✈️</span>
+          <span style="font-size:32px;">🌍✈️</span>
         </div>
         <div class="goal-amount">
-          <span id="subGoalCurrentText" style="font-size: 22px; color: #0284c7;">฿0</span>
+          <span id="subGoalCurrentText" style="font-size:22px; color:#0284c7;">฿0</span>
           <span id="subGoalTargetText">/ 50,000</span>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="subGoalBar" style="width: 0%; background: linear-gradient(90deg, #38bdf8, #818cf8);"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="subGoalBar" style="width:0%; background:linear-gradient(90deg,#38bdf8,#818cf8);"></div></div>
         <p class="goal-subnote">อีก 5 ปี เราไปด้วยกันแน่นอน! ✈️♡ <span id="subGoalPct" style="float:right;">0%</span></p>
       </div>
 
       <div class="total-banner">
-        <div class="total-label">👑 ยอดรวมของเรา</div>
+        <div style="font-size:14px; font-weight:700;">👑 ยอดรวมของเรา</div>
         <div class="total-num" id="totalSavedDisplay">฿0</div>
-        <div class="total-quote">สู้ไปด้วยกันนะที่รัก ♡</div>
+        <div style="display:inline-block; background:rgba(255,255,255,0.22); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600;">สู้ไปด้วยกันนะที่รัก ♡</div>
         <div class="split-stats">
           <span>Sun: <strong id="sunTotalDisplay">฿0</strong></span>
           <span>|</span>
@@ -245,7 +171,7 @@
         <div class="two-col">
           <div class="person-box">
             <div style="font-weight:800; color:#be185d;">☀️ SUN ♀</div>
-            <div style="font-size:11px; color:var(--muted);">เป้าหมาย</div>
+            <div style="font-size:11px; color:#7c6b86;">เป้าหมาย</div>
             <div class="stepper">
               <button class="step-btn" onclick="changeMonthlyTarget('sun', -500)">-</button>
               <span id="sunMonthlyTarget">2,000</span>
@@ -255,7 +181,7 @@
           </div>
           <div class="person-box tom">
             <div style="font-weight:800; color:#0369a1;">🏈 TOM ♂</div>
-            <div style="font-size:11px; color:var(--muted);">เป้าหมาย</div>
+            <div style="font-size:11px; color:#7c6b86;">เป้าหมาย</div>
             <div class="stepper">
               <button class="step-btn" onclick="changeMonthlyTarget('tom', -500)">-</button>
               <span id="tomMonthlyTarget">2,000</span>
@@ -269,7 +195,7 @@
 
       <div class="card">
         <h3 class="section-title">⏱️ แบ่งเงินเองทุกครั้ง</h3>
-        <p style="margin:-6px 0 12px; font-size:12px; color:var(--muted); text-align:center;">เลือกว่าจะเก็บเข้ากองไหน</p>
+        <p style="margin:-6px 0 12px; font-size:12px; color:#7c6b86; text-align:center;">เลือกว่าจะเก็บเข้ากองไหน</p>
         <div class="alloc-row">
           <span>🛡️ เงินสำรองฉุกเฉิน</span>
           <div style="display:flex; align-items:center; gap:8px;">
@@ -294,34 +220,54 @@
     <div id="tab-missions" class="hidden">
       <div class="card">
         <h3 class="section-title">🎯 ภารกิจออมเงินคู่รัก</h3>
-        <div class="reward-item" id="mission-1"><div><div style="font-weight:700; font-size:13px;">ออมครบ 1,000 บาทแรก</div><div style="font-size:11px; color:var(--muted);">เริ่มต้นก้าวแรกไปด้วยกัน</div></div><span id="badge-m1" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span></div>
-        <div class="reward-item" id="mission-2"><div><div style="font-weight:700; font-size:13px;">ออมครบ 5,000 บาท</div><div style="font-size:11px; color:var(--muted);">รับเหรียญนักเดินทาง</div></div><span id="badge-m2" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span></div>
-        <div class="reward-item" id="mission-3"><div><div style="font-weight:700; font-size:13px;">ออมครบ 50,000 บาท</div><div style="font-size:11px; color:var(--muted);">พิชิตเป้าหมายแรกสำเร็จ!</div></div><span id="badge-m3" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span></div>
+        <div class="reward-item" id="mission-1">
+          <div><div style="font-weight:700; font-size:13px;">ออมครบ 1,000 บาทแรก</div><div style="font-size:11px; color:#7c6b86;">เริ่มต้นก้าวแรกไปด้วยกัน</div></div>
+          <span id="badge-m1" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span>
+        </div>
+        <div class="reward-item" id="mission-2">
+          <div><div style="font-weight:700; font-size:13px;">ออมครบ 5,000 บาท</div><div style="font-size:11px; color:#7c6b86;">รับเหรียญนักเดินทาง</div></div>
+          <span id="badge-m2" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span>
+        </div>
+        <div class="reward-item" id="mission-3">
+          <div><div style="font-weight:700; font-size:13px;">ออมครบ 50,000 บาท</div><div style="font-size:11px; color:#7c6b86;">พิชิตเป้าหมายแรกสำเร็จ!</div></div>
+          <span id="badge-m3" style="font-size:12px; font-weight:700; color:#9d174d;">กำลังสะสม</span>
+        </div>
       </div>
     </div>
 
     <div id="tab-rewards" class="hidden">
       <div class="card">
         <h3 class="section-title">🏆 ของรางวัลเมื่อถึงเป้า</h3>
-        <div class="reward-item" id="rew-5000"><div><div style="font-weight:700; font-size:13px;">✈️ ออมครบ 5,000 บาท</div><div style="font-size:12px; color:#be185d;">รับ ☀️ เหรียญนักเดินทาง</div></div><span id="status-rew-5000" style="font-size:12px; font-weight:700;">🔒</span></div>
-        <div class="reward-item" id="rew-10000"><div><div style="font-weight:700; font-size:13px;">📸 ออมครบ 10,000 บาท</div><div style="font-size:12px; color:#be185d;">รับ 🎁 ตั๋วพิเศษแห่งความสุข</div></div><span id="status-rew-10000" style="font-size:12px; font-weight:700;">🔒</span></div>
-        <div class="reward-item" id="rew-50000"><div><div style="font-weight:700; font-size:13px;">💗 ออมครบ 50,000 บาท</div><div style="font-size:12px; color:#be185d;">ปลดล็อกทริปในฝัน!</div></div><span id="status-rew-50000" style="font-size:12px; font-weight:700;">🔒</span></div>
+        <div class="reward-item" id="rew-5000">
+          <div><div style="font-weight:700; font-size:13px;">✈️ ออมครบ 5,000 บาท</div><div style="font-size:12px; color:#be185d;">รับ ☀️ เหรียญนักเดินทาง</div></div>
+          <span id="status-rew-5000" style="font-size:12px; font-weight:700;">🔒</span>
+        </div>
+        <div class="reward-item" id="rew-10000">
+          <div><div style="font-weight:700; font-size:13px;">📸 ออมครบ 10,000 บาท</div><div style="font-size:12px; color:#be185d;">รับ 🎁 ตั๋วพิเศษแห่งความสุข</div></div>
+          <span id="status-rew-10000" style="font-size:12px; font-weight:700;">🔒</span>
+        </div>
+        <div class="reward-item" id="rew-50000">
+          <div><div style="font-weight:700; font-size:13px;">💗 ออมครบ 50,000 บาท</div><div style="font-size:12px; color:#be185d;">ปลดล็อกทริปในฝัน!</div></div>
+          <span id="status-rew-50000" style="font-size:12px; font-weight:700;">🔒</span>
+        </div>
       </div>
     </div>
 
     <div id="tab-stats" class="hidden">
       <div class="card">
         <h3 class="section-title">📊 ประวัติการออมล่าสุด</h3>
-        <div id="historyList"><p style="font-size:13px; color:var(--muted); text-align:center;">ยังไม่มีรายการออม ลองกด "+ บันทึกยอดออม + แนบสลิป" ได้เลยครับ</p></div>
+        <div id="historyList">
+          <p style="font-size:13px; color:#7c6b86; text-align:center;">ยังไม่มีรายการออม ลองกด "+ บันทึกยอดออม + แนบสลิป" ได้เลยครับ</p>
+        </div>
       </div>
     </div>
 
     <div id="tab-tree" class="hidden">
       <div class="card">
-        <div class="tree-stage">
+        <div style="text-align:center; padding:12px 8px 4px;">
           <div style="font-size:17px; font-weight:800; color:#15803d;">🌱 ต้นไม้แห่งความฝัน</div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">ยิ่งออม... ต้นไม้จะยิ่งโต 🌱</div>
-          <svg id="dreamTreeSvg" width="190" height="175" viewBox="0 0 190 175" style="margin:0 auto; display:block;">
+          <div style="font-size:12px; color:#7c6b86; margin-bottom:10px;">ยิ่งออม... ต้นไม้จะยิ่งโต 🌱</div>
+          <svg width="190" height="175" viewBox="0 0 190 175" style="margin:0 auto; display:block;">
             <ellipse cx="95" cy="154" rx="58" ry="12" fill="#dcfce7" />
             <rect x="87" y="96" width="16" height="54" rx="6" fill="#92400e" />
             <g id="treeCanopy">
@@ -346,7 +292,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="depositModal">
     <div class="modal-card">
       <h3 style="margin:0 0 12px;">💰 บันทึกยอดออม + แนบสลิป</h3>
@@ -360,11 +305,10 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <h3 style="margin:0 0 12px;">⚙️ ตั้งค่าเป้าหมาย</h3>
-      <div class="field"><label>เป้าเป้าหมายหลัก (บาท)</label><input type="number" id="setMainTarget" /></div>
+      <div class="field"><label>เป้าหมายหลัก (บาท)</label><input type="number" id="setMainTarget" /></div>
       <div class="field"><label>เป้าหมายรอง - ทริปต่างประเทศ (บาท)</label><input type="number" id="setSubTarget" /></div>
       <div class="modal-actions">
         <button class="btn-ghost" onclick="resetAllData()">รีเซ็ตข้อมูล</button>
@@ -378,10 +322,7 @@
     const SUPABASE_URL = 'https://zgjpslhcanomqcboilyn.supabase.co';
     const SUPABASE_ANON_KEY = 'PUT_YOUR_SUPABASE_ANON_KEY_HERE';
     const ROOM_ID = 'sun-tom-future-shared';
-    const STORAGE_KEY = 'OUR_LITTLE_FUTURE_SUN_TOM_V1';
-
-    const hasCloud = SUPABASE_URL.startsWith('http') && !SUPABASE_ANON_KEY.includes('PUT_YOUR');
-    const sbClient = hasCloud ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const STORAGE_KEY = 'OUR_LITTLE_FUTURE_SUN_TOM_V3';
 
     const defaultState = {
       sunTotal: 0, tomTotal: 0, mainTarget: 50000, subTarget: 50000,
@@ -390,10 +331,17 @@
     };
 
     let state = loadState();
+    let sbClient = null;
 
-    function setSyncBadge(text) {
+    try {
+      if (window.supabase && SUPABASE_URL.startsWith('http') && !SUPABASE_ANON_KEY.includes('PUT_YOUR')) {
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) { sbClient = null; }
+
+    function setSyncBadge(t) {
       const el = document.getElementById('syncBadge');
-      if (el) el.textContent = text;
+      if (el) el.textContent = t;
     }
 
     function loadState() {
@@ -401,64 +349,86 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return { ...defaultState };
         return { ...defaultState, ...JSON.parse(raw) };
-      } catch { return { ...defaultState }; }
+      } catch (e) { return { ...defaultState }; }
     }
 
-    function buildCloudPayload() {
-      const slimHistory = (state.history || []).slice(0, 30).map((item) => {
-        const copy = { ...item };
-        if (copy.slipData && copy.slipData.length > 180000) delete copy.slipData;
-        return copy;
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        try {
+          const fallback = { ...state, history: (state.history || []).slice(0, 5).map(x => ({ ...x, slipData: null })) };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+        } catch (e2) {}
+      }
+    }
+
+    function readImg(file) {
+      return new Promise((res) => {
+        if (!file) return res(null);
+        const r = new FileReader();
+        r.onload = (ev) => res(ev.target.result);
+        r.onerror = () => res(null);
+        r.readAsDataURL(file);
       });
-      const payload = { ...state, history: slimHistory };
-      if (payload.photoData && payload.photoData.length > 250000) delete payload.photoData;
-      return payload;
     }
 
     async function saveAndSync() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-      catch { alert('พื้นที่เก็บข้อมูลรูปภาพบนเครื่องเต็ม ลองเลือกรูปขนาดเล็กลงครับ'); }
-      if (!sbClient) { setSyncBadge('💾 เครื่องนี้ (รอ Key)'); return; }
+      saveLocal();
+      if (!sbClient) { setSyncBadge('💾 จำในเครื่อง'); return; }
       setSyncBadge('☁️ กำลังซิงก์...');
-      const { error } = await sbClient.from('savings_state').upsert({
-        id: ROOM_ID, data: buildCloudPayload(), updated_at: new Date().toISOString()
-      });
-      setSyncBadge(error ? '⚠️ ซิงก์พลาด' : '✅ ซิงก์แล้ว');
+      try {
+        const payload = {
+          ...state,
+          photoData: state.photoData && state.photoData.length < 450000 ? state.photoData : null,
+          history: (state.history || []).slice(0, 15).map(h => ({
+            ...h, slipData: h.slipData && h.slipData.length < 260000 ? h.slipData : null
+          }))
+        };
+        const { error } = await sbClient.from('savings_state').upsert({
+          id: ROOM_ID, data: payload, updated_at: new Date().toISOString()
+        });
+        setSyncBadge(error ? '⚠️ ซิงก์พลาด' : '✅ ซิงก์แล้ว');
+      } catch (e) { setSyncBadge('⚠️ ซิงก์พลาด'); }
     }
 
     async function loadFromCloud() {
-      if (!sbClient) { setSyncBadge('💾 เครื่องนี้ (รอ Key)'); return; }
+      if (!sbClient) { setSyncBadge('💾 จำในเครื่อง'); return; }
       setSyncBadge('☁️ กำลังโหลด...');
-      const { data, error } = await sbClient.from('savings_state').select('data').eq('id', ROOM_ID).maybeSingle();
-      if (!error && data && data.data) {
-        state = { ...defaultState, ...data.data, photoData: data.data.photoData || state.photoData };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        render();
-        setSyncBadge('✅ ซิงก์แล้ว');
-      } else { setSyncBadge('☁️ พร้อมซิงก์'); }
+      try {
+        const { data, error } = await sbClient.from('savings_state').select('data').eq('id', ROOM_ID).maybeSingle();
+        if (!error && data && data.data) {
+          state = { ...defaultState, ...data.data, photoData: data.data.photoData || state.photoData || null };
+          saveLocal();
+          render();
+          setSyncBadge('✅ ซิงก์แล้ว');
+        } else { setSyncBadge('☁️ พร้อมซิงก์'); }
+      } catch (e) { setSyncBadge('💾 จำในเครื่อง'); }
     }
 
     function subscribeRealtime() {
       if (!sbClient) return;
-      sbClient.channel('savings-sync-channel')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'savings_state', filter: `id=eq.${ROOM_ID}` }, (payload) => {
-          if (payload.new && payload.new.data) {
-            state = { ...defaultState, ...payload.new.data, photoData: payload.new.data.photoData || state.photoData };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            render();
-            setSyncBadge('✅ ซิงก์สดแล้ว');
-          }
-        }).subscribe();
+      try {
+        sbClient.channel('savings-sync-channel')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'savings_state', filter: `id=eq.${ROOM_ID}` }, (p) => {
+            if (p.new && p.new.data) {
+              state = { ...defaultState, ...p.new.data, photoData: p.new.data.photoData || state.photoData || null };
+              saveLocal();
+              render();
+              setSyncBadge('✅ ซิงก์สดแล้ว');
+            }
+          }).subscribe();
+      } catch (e) {}
     }
 
-    function fmt(num) { return '฿' + Number(num || 0).toLocaleString('th-TH'); }
+    function fmt(n) { return '฿' + Number(n || 0).toLocaleString('th-TH'); }
 
-    function switchTab(tabName) {
+    function switchTab(tab) {
       ['home', 'missions', 'rewards', 'stats', 'tree'].forEach((t) => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      document.querySelectorAll('.nav-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
       });
     }
 
@@ -472,34 +442,23 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    function readImageFile(file) {
-      return new Promise((resolve) => {
-        if (!file) return resolve(null);
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target.result);
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function handlePhotoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      readImageFile(file).then((imgData) => {
-        if (!imgData) return;
-        state.photoData = imgData;
-        render();
-        saveAndSync();
-      });
+    async function handlePhotoUpload(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const imgData = await readImg(f);
+      if (!imgData) return;
+      state.photoData = imgData;
+      render();
+      await saveAndSync();
     }
 
     async function submitDeposit() {
       const person = document.getElementById('depPerson').value;
       const amount = Number(document.getElementById('depAmount').value);
       const note = document.getElementById('depNote').value.trim();
-      const slipFile = document.getElementById('depSlip').files[0];
+      const slipFile = document.getElementById('depSlip').files && document.getElementById('depSlip').files[0];
       if (!amount || amount <= 0) { alert('กรุณากรอกจำนวนเงินให้ถูกต้องครับ'); return; }
-      const slipData = await readImageFile(slipFile);
+      const slipData = await readImg(slipFile);
       if (person === 'sun') state.sunTotal += amount;
       else state.tomTotal += amount;
       state.history.unshift({
@@ -516,9 +475,9 @@
       await saveAndSync();
     }
 
-    function changeMonthlyTarget(who, delta) {
-      if (who === 'sun') state.sunMonthlyTarget = Math.max(500, state.sunMonthlyTarget + delta);
-      else state.tomMonthlyTarget = Math.max(500, state.tomMonthlyTarget + delta);
+    function changeMonthlyTarget(who, d) {
+      if (who === 'sun') state.sunMonthlyTarget = Math.max(500, state.sunMonthlyTarget + d);
+      else state.tomMonthlyTarget = Math.max(500, state.tomMonthlyTarget + d);
       render();
     }
 
@@ -527,10 +486,10 @@
       alert('บันทึกเป้าหมายรายเดือนเรียบร้อยแล้ว ❤️');
     }
 
-    function adjustSplit(delta) {
-      const nextEmergency = Math.min(100, Math.max(0, state.emergencyPct + delta));
-      state.emergencyPct = nextEmergency;
-      state.tripPct = 100 - nextEmergency;
+    function adjustSplit(d) {
+      const next = Math.min(100, Math.max(0, state.emergencyPct + d));
+      state.emergencyPct = next;
+      state.tripPct = 100 - next;
       render();
     }
 
@@ -540,10 +499,10 @@
     }
 
     async function saveSettings() {
-      const mTarget = Number(document.getElementById('setMainTarget').value);
-      const sTarget = Number(document.getElementById('setSubTarget').value);
-      if (mTarget > 0) state.mainTarget = mTarget;
-      if (sTarget > 0) state.subTarget = sTarget;
+      const m = Number(document.getElementById('setMainTarget').value);
+      const s = Number(document.getElementById('setSubTarget').value);
+      if (m > 0) state.mainTarget = m;
+      if (s > 0) state.subTarget = s;
       render();
       closeModal('settingsModal');
       await saveAndSync();
@@ -558,13 +517,13 @@
     }
 
     function render() {
-      const total = state.sunTotal + state.tomTotal;
+      const total = Number(state.sunTotal || 0) + Number(state.tomTotal || 0);
       const img = document.getElementById('coupleImg');
-      const defGraphic = document.getElementById('defaultCoupleGraphic');
+      const def = document.getElementById('defaultCoupleGraphic');
       if (state.photoData) {
-        img.src = state.photoData; img.classList.remove('hidden'); defGraphic.classList.add('hidden');
+        img.src = state.photoData; img.classList.remove('hidden'); def.classList.add('hidden');
       } else {
-        img.classList.add('hidden'); defGraphic.classList.remove('hidden');
+        img.classList.add('hidden'); def.classList.remove('hidden');
       }
 
       const mainPct = Math.min(100, Math.round((total / Math.max(1, state.mainTarget)) * 100));
@@ -592,32 +551,31 @@
       document.getElementById('emergencyPct').textContent = state.emergencyPct;
       document.getElementById('tripPct').textContent = state.tripPct;
 
-      const setGoalStatus = (elId, badgeId, reached, doneText, todoText) => {
-        const card = document.getElementById(elId);
-        const badge = document.getElementById(badgeId);
-        if (!card || !badge) return;
-        card.classList.toggle('done', reached);
-        badge.textContent = reached ? doneText : todoText;
+      const setSt = (elId, bId, ok, doneTxt, todoTxt) => {
+        const c = document.getElementById(elId); const b = document.getElementById(bId);
+        if (!c || !b) return;
+        c.classList.toggle('done', ok); b.textContent = ok ? doneTxt : todoTxt;
       };
 
-      setGoalStatus('mission-1', 'badge-m1', total >= 1000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
-      setGoalStatus('mission-2', 'badge-m2', total >= 5000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
-      setGoalStatus('mission-3', 'badge-m3', total >= 50000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
+      setSt('mission-1', 'badge-m1', total >= 1000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
+      setSt('mission-2', 'badge-m2', total >= 5000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
+      setSt('mission-3', 'badge-m3', total >= 50000, 'สำเร็จแล้ว ✓', 'กำลังสะสม');
 
-      setGoalStatus('rew-5000', 'status-rew-5000', total >= 5000, 'ปลดล็อกแล้ว 🎉', '🔒');
-      setGoalStatus('rew-10000', 'status-rew-10000', total >= 10000, 'ปลดล็อกแล้ว 🎉', '🔒');
-      setGoalStatus('rew-50000', 'status-rew-50000', total >= 50000, 'ปลดล็อกแล้ว 🎉', '🔒');
+      setSt('rew-5000', 'status-rew-5000', total >= 5000, 'ปลดล็อกแล้ว 🎉', '🔒');
+      setSt('rew-10000', 'status-rew-10000', total >= 10000, 'ปลดล็อกแล้ว 🎉', '🔒');
+      setSt('rew-50000', 'status-rew-50000', total >= 50000, 'ปลดล็อกแล้ว 🎉', '🔒');
 
       const lv = Math.floor(total / 2000) + 1;
       document.getElementById('levelBadge').textContent = 'Lv.' + lv;
       document.getElementById('levelTitle').textContent = lv === 1 ? 'นักออมมือใหม่' : lv < 4 ? 'นักออมคู่ใจ' : 'เจ้าพ่อเจ้าแม่นักออม';
 
       const scale = Math.min(1.25, 0.9 + lv * 0.05);
-      document.getElementById('treeCanopy').setAttribute('transform', `translate(95,78) scale(${scale}) translate(-95,-78)`);
+      const canopy = document.getElementById('treeCanopy');
+      if (canopy) canopy.setAttribute('transform', `translate(95,78) scale(${scale}) translate(-95,-78)`);
 
       const list = document.getElementById('historyList');
-      if (!state.history.length) {
-        list.innerHTML = '<p style="font-size:13px; color:var(--muted); text-align:center;">ยังไม่มีรายการออม ลองกด "+ บันทึกยอดออม + แนบสลิป" ได้เลยครับ</p>';
+      if (!state.history || !state.history.length) {
+        list.innerHTML = '<p style="font-size:13px; color:#7c6b86; text-align:center;">ยังไม่มีรายการออม ลองกด "+ บันทึกยอดออม + แนบสลิป" ได้เลยครับ</p>';
       } else {
         list.innerHTML = state.history.map((item) => `
           <div class="history-item">
@@ -625,7 +583,7 @@
               ${item.slipData ? `<img src="${item.slipData}" class="slip-thumb" alt="สลิป" onclick="window.open(this.src)" />` : ''}
               <div>
                 <div style="font-weight:700;">${item.person === 'sun' ? '☀️ SUN' : '🏈 TOM'} • ${item.note}</div>
-                <div style="font-size:11px; color:var(--muted);">${item.time}</div>
+                <div style="font-size:11px; color:#7c6b86;">${item.time}</div>
               </div>
             </div>
             <div class="history-amt">+${fmt(item.amount)}</div>
@@ -639,4 +597,4 @@
     subscribeRealtime();
   </script>
 </body>
-</html> 
+</html>
